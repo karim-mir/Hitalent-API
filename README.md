@@ -60,6 +60,12 @@ POST http://localhost:8000/questions/
   "answers_count": 0
 }
 ```
+## 🧪 Тестирование
+### Запуск тестов
+```commandline
+python manage.py test
+```
+
 ## 🗄️ Модели данных
 ### Question (Вопрос)
 - id - уникальный идентификатор
