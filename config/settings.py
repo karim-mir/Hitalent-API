@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     #Приложение
+    "rest_framework",
     "api_services",
 ]
 
