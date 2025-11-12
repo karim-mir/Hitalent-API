@@ -1,12 +1,12 @@
-from django.urls import include, path
-from rest_framework.routers import DefaultRouter
-
+from django.urls import path
 from . import views
 
-router = DefaultRouter()
-router.register(r"questions", views.QuestionViewsSet, basename="question")
-router.register(r"answers", views.AnswerViewSet, basename="answer")
-
 urlpatterns = [
-    path("", include(router.urls)),
+    # Questions
+    path('', views.QuestionListCreateAPIView.as_view(), name='question-list'),
+    path('<int:question_id>/', views.QuestionDetailAPIView.as_view(), name='question-detail'),
+
+    # Answers
+    path('<int:question_id>/answers/', views.AnswerCreateAPIView.as_view(), name='answer-create'),
+    path('answers/<int:answer_id>/', views.AnswerDetailAPIView.as_view(), name='answer-detail'),
 ]

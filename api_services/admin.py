@@ -13,7 +13,7 @@ class QuestionAdmin(admin.ModelAdmin):
 
 @admin.register(Answer)
 class AnswerAdmin(admin.ModelAdmin):
-    list_display = ["id", "question_id", "user_id", "created_at"]
-    list_filter = ["created_at", "question_id"]
+    list_display = ["id", "question", "user_id", "created_at"]
+    list_filter = ["created_at", "question"]
     search_fields = ["text", "user_id"]
     readonly_fields = ["created_at"]

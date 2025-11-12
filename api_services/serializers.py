@@ -1,15 +1,17 @@
 from rest_framework import serializers
-
-from .models import Answer, Question
-
+from .models import Question, Answer
 
 class AnswerSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer
-        fields = ["id", "question_id", "user_id", "text", "created_at"]
-
+        fields = ["id", "question", "user_id", "text", "created_at"]
+        read_only_fields = ['id', 'created_at', 'question']  # question только для чтения
 
 class QuestionSerializer(serializers.ModelSerializer):
+    answers = AnswerSerializer(many=True, read_only=True)
+    answers_count = serializers.IntegerField(read_only=True)
+
     class Meta:
         model = Question
-        fields = ["id", "text", "created_at", "answer"]
+        fields = ["id", "text", "created_at", "answers", "answers_count"]
+        read_only_fields = ["id", "created_at", "answers_count"]
