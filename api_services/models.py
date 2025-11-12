@@ -16,7 +16,7 @@ class Question(models.Model):
 
 class Answer(models.Model):
     """Модель для хранения информации об Ответе на вопрос"""
-    question_id = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="answers", verbose_name="вопрос")
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="answers", verbose_name="вопрос")
     user_id = models.UUIDField(verbose_name="идентификатор пользователя")
     text = models.TextField(verbose_name="текст ответа")
     created_at = models.DateTimeField(auto_now_add=True)
@@ -27,4 +27,4 @@ class Answer(models.Model):
         ordering = ['-created_at']
 
     def __str__(self):
-        return f"ответ от {self.user_id} на вопрос {self.question_id.id}"
+        return f"ответ от {self.user_id} на вопрос {self.question.id}"
